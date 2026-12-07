@@ -106,6 +106,14 @@ export function AdminDashboard() {
               <ArrowUpRight size={13} strokeWidth={1.5} />
             </Link>
 
+            <Link
+              href="/admin/messages"
+              className="inline-flex items-center gap-3 border border-ink px-4 py-3 font-mono text-[9px] uppercase tracking-[0.14em] text-ink transition-opacity hover:opacity-80"
+            >
+              Messages
+              <ArrowUpRight size={13} strokeWidth={1.5} />
+            </Link>
+
             <button
               onClick={refresh}
               className="inline-flex items-center gap-3 border border-hairline px-4 py-3 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-dim transition-colors hover:text-ink"

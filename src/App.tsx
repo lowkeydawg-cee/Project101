@@ -21,6 +21,7 @@ import { AdminDashboard } from '@/pages/Admin/Dashboard'
 import { RequireAuth } from '@/components/RequireAuth'
 import { OrderStatus } from '@/pages/OrderStatus'
 import { AdminOrders } from '@/pages/AdminOrders'
+import { AdminMessages } from '@/pages/AdminMessages'
 import Checkout from '@/pages/Checkout'
 import { Privacy, Terms, Returns } from '@/pages/Legal'
 import { Faq } from '@/pages/Faq'
@@ -107,6 +108,11 @@ export function App() {
             <Route path="/admin/orders">
               <RequireAuth>
                 <AdminOrders />
+              </RequireAuth>
+            </Route>
+            <Route path="/admin/messages">
+              <RequireAuth>
+                <AdminMessages />
               </RequireAuth>
             </Route>
             {/* 404 */}

@@ -20,7 +20,8 @@ const materials = [
 /** Uploads the STL so the quote email can carry a link to it. */
 async function uploadModel(file: File): Promise<string | null> {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-  const path = `${Date.now()}-${safeName}`
+  // A random folder per upload: the link can't be guessed from the time or the file name.
+  const path = `${crypto.randomUUID()}/${safeName}`
   const { error } = await supabase.storage.from('quote-files').upload(path, file)
   if (error) {
     console.warn('STL upload failed:', error.message)

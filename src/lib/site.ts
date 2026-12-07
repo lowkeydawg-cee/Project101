@@ -77,8 +77,8 @@ export const MOMO = {
  * and it simply does not appear on the site, so there are never dead links.
  */
 export const SOCIAL = {
-  instagram: '',
-  tiktok: '',
+  instagram: 'https://www.instagram.com/safe.housestudio/',
+  tiktok: 'https://www.tiktok.com/@safehousestudio1',
   facebook: '',
   x: '',
   youtube: '',

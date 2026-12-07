@@ -49,7 +49,7 @@ def shell(title, artist, ring=True, back=True):
     if back:
         guide = (rr(33.4, 33.4, 1.2) - rr(32.6, 32.6, 0.8).translate([0.4, 0.4])).translate([3.6, 3.3]).extrude(0.4).translate([0, 0, -0.01])
         body = body - guide
-        num, (nw, nh) = text_solid("SH-TY-005", 2.8, 0.6, "mono", 0.04)
+        num, (nw, nh) = text_solid("SH-DK-001", 2.8, 0.6, "mono", 0.04)
         body = body - num.rotate([0, 0, 90]).mirror([1, 0, 0]).translate([W - 4.2, 7.0, -0.01])
 
     # ---- the label: red, with only the handwritten line in white; logo + "est 2026" pressed INTO the label ----
@@ -80,7 +80,7 @@ def qr_tile(link):
     tile = Manifold.cube([32.0, 32.0, 1.4])
     return tile, qr_solid(link, 29.0, 0.6).translate([1.5, 1.5, 1.4])
 
-def cassette_display(TITLE="it'sregular", ARTIST="", LINK="https://safehouse.rw/s/AB12C"):
+def cassette_display(TITLE="it's regular", ARTIST="", LINK="https://safehouse.rw/s/AB12C"):
     body, label, ink = shell(TITLE, ARTIST)
     reels = None
     for d in (-1, 1):
@@ -88,7 +88,7 @@ def cassette_display(TITLE="it'sregular", ARTIST="", LINK="https://safehouse.rw/
         reels = r if reels is None else reels + r
     return {"black_shell": body, "red_label": label, "white_ink": ink, "white_reels": reels}
 
-def cassette(TITLE="it'sregular", ARTIST="", LINK="https://safehouse.rw/s/AB12C"):
+def cassette(TITLE="it's regular", ARTIST="", LINK="https://safehouse.rw/s/AB12C"):
     body, label, ink = shell(TITLE, ARTIST)
     tile, code = qr_tile(LINK)
     r = reel()
@@ -149,7 +149,7 @@ def stand(length, t):
     st = st - window                                     # open back: two posts + a low spine, so the back stamp shows
     return st, b0, n, up
 
-def mixtape_display(TITLE="it'sregular", LINK="https://safehouse.rw/s/AB12C"):
+def mixtape_display(TITLE="it's regular", LINK="https://safehouse.rw/s/AB12C"):
     parts, _ = desk_parts(TITLE, LINK)
     Wd = W * S_XY; t = T * S_Z
     st, b0, n, up = stand(Wd + 4.0, t)
@@ -161,7 +161,7 @@ def mixtape_display(TITLE="it'sregular", LINK="https://safehouse.rw/s/AB12C"):
     for k, v in parts.items(): out[names[k]] = place(v)
     return out
 
-def mixtape(TITLE="it'sregular", LINK="https://safehouse.rw/s/AB12C"):
+def mixtape(TITLE="it's regular", LINK="https://safehouse.rw/s/AB12C"):
     parts, (tile, code) = desk_parts(TITLE, LINK)
     Wd, Hd = W * S_XY, H * S_XY; t = T * S_Z
     st, *_ = stand(Wd + 4.0, t)

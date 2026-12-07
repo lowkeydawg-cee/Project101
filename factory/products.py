@@ -340,7 +340,7 @@ from vinyl_player import record_player, record_player_display
 from court_kit import arena_court_print, arena_court_display, full_court_print, full_court_display
 
 CATALOG = {
-  "mixtape": dict(fn=mixtape, display=mixtape_display, name="Mixtape", code="SH-TY-005",
+  "mixtape": dict(fn=mixtape, display=mixtape_display, name="Mixtape", code="SH-DK-001",
       category="Desk", price=15000, slide3="profile", profile_caption="REAL CASSETTE SIZE · THE REELS TURN · SCAN TO PLAY",
       headline="IT'S REGULAR.", custom="Your words, handwritten on the label",
       colours="Black shell and stand · red label · white reels",

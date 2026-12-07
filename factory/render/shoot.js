@@ -14,7 +14,7 @@ const server = http.createServer((req, res) => {
   const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await b.newPage({ viewport: { width: 1600, height: 1200 } });
   for (const j of jobs) {
     const glb = '/' + path.relative(ROOT, path.resolve(ROOT, j.glb)).split(path.sep).join('/');

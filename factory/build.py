@@ -32,8 +32,9 @@ def build_stl(slug, out, overrides=None):
         t = trimesh.Trimesh(np.array(mesh.vert_properties)[:, :3], np.array(mesh.tri_verts), process=False)
         # STL stores float32: drop the zero-area slivers that rounding leaves, so slicers
         # see one clean watertight part instead of "49 objects, needs repair".
-        t.update_faces(t.nondegenerate_faces()); t.update_faces(t.unique_faces())
-        t.remove_unreferenced_vertices(); t.merge_vertices()
+        c = t.copy(); c.update_faces(c.nondegenerate_faces()); c.update_faces(c.unique_faces())
+        c.remove_unreferenced_vertices(); c.merge_vertices()
+        if c.is_watertight or not t.is_watertight: t = c   # keep the clean-up only when it helps
         t.export(os.path.join(d, f"{slug}_{part}.stl")); meshes[part] = t
     return meshes
 
